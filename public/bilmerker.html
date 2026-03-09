@@ -1,0 +1,35 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <title>Bilmerker</title> 
+</head>
+<body>
+    <h1>Bilmerker</h1>
+    <ul id="liste"> <!-- En tom liste som vi skal fylle med data -->
+        <li>Henter data...</li> <!-- Vises mens vi venter på data fra serveren -->
+    </ul>
+
+    <script> <!-- Her skriver vi JavaScript som kjører i nettleseren -->
+        // Henter data fra serveren 
+        fetch('/bilmerker-json')
+            // Gjør om svaret til JSON så vi kan bruke det
+            .then(response => response.json())
+            // Når dataene er klare, gjør vi dette:
+            .then(data => {
+                // Finner listen i HTML-en
+                let list = document.getElementById('liste');
+                // Tømmer listen (fjerner "Henter data...")
+                list.innerHTML = '';
+                // Går gjennom hver rad i dataene
+                data.forEach(row => {
+                    // Lager et nytt listeelement
+                    let li = document.createElement('li');
+                    // Setter teksten til bilmerket
+                    li.textContent = row.merke;
+                    // Legger til listeelementet i listen
+                    list.appendChild(li);
+                });
+            });
+    </script> 
+</html> 

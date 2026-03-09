@@ -91,6 +91,33 @@ app.get('/deltagere-json', async (req, res) => {
     res.json(result.rows);
 });
 
+// Når noen går til "/skuespillere-og-filmer" viser vi HTML
+app.get('/skuespillere-og-filmer', async (req, res) => {
+    const result = await pool.query(`
+        SELECT skuespillere.navn, filmer.tittel
+        FROM skuespiller_i_film
+        JOIN skuespillere ON skuespiller_i_film.skuespiller_id = skuespillere.id
+        JOIN filmer ON skuespiller_i_film.film_id = filmer.id
+    `);
+    let html = "<h1>Skuespillere og filmer</h1>"
+    html += "<ul>"
+    for( const row of result.rows ) {
+        html += "<li>" + row.navn + " - " + row.tittel + "</li>"
+    }
+    html += "</ul>"
+    res.send(html);
+});
+
+// Når noen går til "/skuespillere-og-filmer-json" returnerer vi JSON
+app.get('/skuespillere-og-filmer-json', async (req, res) => {
+    const result = await pool.query(`
+        SELECT skuespillere.navn, filmer.tittel
+        FROM skuespiller_i_film
+        JOIN skuespillere ON skuespiller_i_film.skuespiller_id = skuespillere.id
+        JOIN filmer ON skuespiller_i_film.film_id = filmer.id
+    `);
+    res.json(result.rows);
+});
 // Starter serveren på port 3000
 app.listen(3000, () => {
   console.log('Serveren er startet på http://localhost:3000');
